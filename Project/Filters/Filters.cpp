@@ -5,8 +5,6 @@
 #include <math.h>
 #include "Filters.hpp"
 
-#include "LoggerHw.hpp"    // todo sylsit
-
 ///////////////////////////////////////////////////////////////////////////////
 /////////////////////////// MACROS/DEFINITIONS ////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
@@ -262,27 +260,27 @@ double Filters::kalman1GetAngle (Kalmans::Kalman1 & vKalman1, double vNewAngle, 
     vKalman1.Angle += vDiffTime * rate;
 
     vKalman1.Data[0][0] += vDiffTime * (vDiffTime * vKalman1.Data[1][1] - vKalman1.Data[0][1] - vKalman1.Data[1][0] + vKalman1.Coef.QAngle);
-    vKalman1.Data[0][1]  -= vDiffTime * vKalman1.Data[1][1];
-    vKalman1.Data[1 ][0] -= vDiffTime * vKalman1.Data[1][1];
-    vKalman1.Data[1 ][1]  += vKalman1.Coef.QBias * vDiffTime;
+    vKalman1.Data[0][1] -= vDiffTime * vKalman1.Data[1][1];
+    vKalman1.Data[1][0] -= vDiffTime * vKalman1.Data[1][1];
+    vKalman1.Data[1][1] += vKalman1.Coef.QBias * vDiffTime;
 
     double S = vKalman1.Data[0][0] + vKalman1.Coef.RMeasure;
 
     double K[2];
     K[0] = vKalman1.Data[0][0] / S;
-    K[1]  = vKalman1.Data[1 ][0] / S;
+    K[1] = vKalman1.Data[1][0] / S;
 
     double y = vNewAngle - vKalman1.Angle;
     vKalman1.Angle += K[0] * y;
-    vKalman1.Bias  += K[1 ] * y;
+    vKalman1.Bias  += K[1] * y;
 
     double P00_temp = vKalman1.Data[0][0];
-    double P01_temp = vKalman1.Data[0][1 ];
+    double P01_temp = vKalman1.Data[0][1];
 
     vKalman1.Data[0][0] -= K[0] * P00_temp;
-    vKalman1.Data[0][1 ] -= K[0] * P01_temp;
-    vKalman1.Data[1][0 ] -= K[1 ] * P00_temp;
-    vKalman1.Data[1][1  ] -= K[1 ] * P01_temp;
+    vKalman1.Data[0][1] -= K[0] * P01_temp;
+    vKalman1.Data[1][0] -= K[1] * P00_temp;
+    vKalman1.Data[1][1] -= K[1] * P01_temp;
 
     return vKalman1.Angle;
 };
