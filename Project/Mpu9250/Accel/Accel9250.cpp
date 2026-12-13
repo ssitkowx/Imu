@@ -23,7 +23,7 @@
 #define CONFIG_FS_SEL0                    0x08
 
 #define CONFIG2                           0x1D
-#define CONFIG2_FCHOICE_B                 0x08
+#define CONFIG2_FCHOICE_B0                0x08
 #define CONFIG2_A_DLPF_CFG2               0x04
 #define CONFIG2_A_DLPF_CFG1               0x02
 #define CONFIG2_A_DLPF_CFG0               0x01
